@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cargo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamicargodescriptor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cargo")
+  (:iri-base "https://itonami.cloud/ns/itonami-cargo-descriptor#")
+
+  (class :itonami-cargo-descriptor/ActorManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-cargo-descriptor/DomainGovernedArtifact])
+    (:primary-key :itonami-cargo-descriptor/manifestId)
+    (:required [:itonami-cargo-descriptor/manifestId :itonami-cargo-descriptor/actorName :itonami-cargo-descriptor/pipelineCount :itonami-cargo-descriptor/stepCount :itonami-cargo-descriptor/actorPathCount :itonami-cargo-descriptor/manifestHash :itonami-cargo-descriptor/lastValidated])
+    (:invariant "manifest.pipelineCount == count(pipelines) AND manifest.stepCount == sum(pipeline.stepCount) AND manifest.actorPathCount == count(distinct p")
+    (:meaning "Enforces that the ActorManifest pipelineCount, stepCount, and actorPathCount match the sum of their linked PipelineDeclaration and IdentityC"))
+
+  (class :itonami-cargo-descriptor/PipelineDeclaration
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-cargo-descriptor/DomainGovernedArtifact])
+    (:primary-key :itonami-cargo-descriptor/pipelineId)
+    (:required [:itonami-cargo-descriptor/pipelineId :itonami-cargo-descriptor/triggerType :itonami-cargo-descriptor/stepCount :itonami-cargo-descriptor/scheduleExpression :itonami-cargo-descriptor/isActive :itonami-cargo-descriptor/manifestId])
+    (:invariant "now() - claim.claimTimestamp < 30d OR claim.isResolved == false")
+    (:meaning "Ensures that IdentityClaim measurements are not stale relative to the current validation cycle."))
+
+  (class :itonami-cargo-descriptor/IdentityClaim
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-cargo-descriptor/DomainGovernedArtifact])
+    (:primary-key :itonami-cargo-descriptor/claimId)
+    (:required [:itonami-cargo-descriptor/claimId :itonami-cargo-descriptor/didSubject :itonami-cargo-descriptor/endpointUrl :itonami-cargo-descriptor/measuredStatus :itonami-cargo-descriptor/claimTimestamp :itonami-cargo-descriptor/isResolved :itonami-cargo-descriptor/pipelineId])
+    (:invariant "count(fixture.testedRules) == 1 AND all(rule.isPure == true for rule in fixture.testedRules)")
+    (:meaning "Guarantees that every TestFixture references exactly one ConformanceRule and that the rule is pure (no I/O)."))
+
+  (class :itonami-cargo-descriptor/ConformanceRule
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-cargo-descriptor/DomainGovernedArtifact])
+    (:primary-key :itonami-cargo-descriptor/ruleId)
+    (:required [:itonami-cargo-descriptor/ruleId :itonami-cargo-descriptor/ruleName :itonami-cargo-descriptor/isPure :itonami-cargo-descriptor/violationMessage :itonami-cargo-descriptor/severity :itonami-cargo-descriptor/manifestId :itonami-cargo-descriptor/fixtureId])
+    (:invariant "didDocument.didId == 'did:example:cargo' IMPLIES didDocument.isResolvable == false")
+    (:meaning "Encodes the cargo-specific assertion that the DID document is intentionally non-resolvable."))
+
+  (class :itonami-cargo-descriptor/TestFixture
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-cargo-descriptor/DomainGovernedArtifact])
+    (:primary-key :itonami-cargo-descriptor/fixtureId)
+    (:required [:itonami-cargo-descriptor/fixtureId :itonami-cargo-descriptor/fixturePath :itonami-cargo-descriptor/expectedViolation :itonami-cargo-descriptor/assertionCount :itonami-cargo-descriptor/requiresNetwork])
+    (:invariant "count(distinct pipeline.triggerType) == 1 FOR EACH pipeline")
+    (:meaning "Prevents a single PipelineDeclaration from having more than one trigger type."))
+
+  (class :itonami-cargo-descriptor/DidDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-cargo-descriptor/DomainGovernedArtifact])
+    (:primary-key :itonami-cargo-descriptor/didId)
+    (:required [:itonami-cargo-descriptor/didId :itonami-cargo-descriptor/verificationMethodCount :itonami-cargo-descriptor/serviceEndpointCount :itonami-cargo-descriptor/isResolvable :itonami-cargo-descriptor/documentHash :itonami-cargo-descriptor/claimId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The .well-known/did.json artifact declaring the actor's decentralized identity, including verification methods and service endpoints."))
+
+  (relation :itonami-cargo-descriptor/manifestContainsPipeline
+    (:from :itonami-cargo-descriptor/ActorManifest)
+    (:to :itonami-cargo-descriptor/PipelineDeclaration)
+    (:foreign-key :itonami-cargo-descriptor/manifestId))
+
+  (relation :itonami-cargo-descriptor/manifestValidatedByRule
+    (:from :itonami-cargo-descriptor/ActorManifest)
+    (:to :itonami-cargo-descriptor/ConformanceRule)
+    (:foreign-key :itonami-cargo-descriptor/manifestId))
+
+  (relation :itonami-cargo-descriptor/identityClaimForDid
+    (:from :itonami-cargo-descriptor/IdentityClaim)
+    (:to :itonami-cargo-descriptor/DidDocument)
+    (:foreign-key :itonami-cargo-descriptor/claimId))
+
+  (relation :itonami-cargo-descriptor/fixtureTestsRule
+    (:from :itonami-cargo-descriptor/TestFixture)
+    (:to :itonami-cargo-descriptor/ConformanceRule)
+    (:foreign-key :itonami-cargo-descriptor/fixtureId))
+
+  (relation :itonami-cargo-descriptor/pipelineDeclaresStep
+    (:from :itonami-cargo-descriptor/PipelineDeclaration)
+    (:to :itonami-cargo-descriptor/IdentityClaim)
+    (:foreign-key :itonami-cargo-descriptor/pipelineId))
+
+  (action :itonami-cargo-descriptor/validate-manifest-conformance
+    (:target :itonami-cargo-descriptor/ActorManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs all ConformanceRule objects against the target ActorManifest and records pass/fail results, mirroring the kbb test suite execution."))
+
+  (action :itonami-cargo-descriptor/measure-identity-claims
+    (:target :itonami-cargo-descriptor/IdentityClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-fetches each IdentityClaim endpoint URL and updates measuredStatus and isResolved to reflect current network state, as with --network flag."))
+
+  (action :itonami-cargo-descriptor/register-test-fixture
+    (:target :itonami-cargo-descriptor/TestFixture)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a new TestFixture to its expected ConformanceRule violation and records the assertion count for coverage tracking."))
+
+  (action :itonami-cargo-descriptor/update-did-resolution-status
+    (:target :itonami-cargo-descriptor/DidDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attempts DID resolution for the target DidDocument and updates isResolvable and documentHash accordingly."))
+
+  (action :itonami-cargo-descriptor/recount-pipeline-steps
+    (:target :itonami-cargo-descriptor/PipelineDeclaration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates stepCount for the target PipelineDeclaration by summing its constituent steps, ensuring manifest consistency."))
+
+)
