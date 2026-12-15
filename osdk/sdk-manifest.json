@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cargo-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCargo",
+  "ontologySha256": "92df039a03375a9fa9e69eff5a55213790959f8fbbdf569520bf14e108fc8adf",
+  "ontologyMetadataSha256": "d5283dcf4d52647e35ae45260da6a29f73f59db09566e7a79fdf8be49ee54eba",
+  "sdkTreeSha256": "07d1dd9811782bd1141d660af01797d367f8d511d50bafb75f9a017480b28b13",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9190c1085741f9c31742ca5a3b924034fbaa73f33b8fc21518416822968035aa"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5918d0b188b2a66818fb04774776561127f99f5c5d2a0c529b2cd250eaf40d4a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ae23b3d762f08df9a4bbbc14de978d1c1212d20869c832d888fbe7e73f73564e"
+    },
+    {
+      "path": "sdk/ontology/actions/measureIdentityClaims.ts",
+      "sha256": "52b6ab2793b5b55eed3150ecda69a40f23c0983d910a17f88ef53e5bf45a6aac"
+    },
+    {
+      "path": "sdk/ontology/actions/recountPipelineSteps.ts",
+      "sha256": "b40da78702232d1e02496873a655857e35f7aaab2b723f2c4e5b31da4a8c6c12"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTestFixture.ts",
+      "sha256": "3011391e4cd7bd1d190ae35e23c241889aa3655f2da0317294731984aa0aa8f8"
+    },
+    {
+      "path": "sdk/ontology/actions/updateDidResolutionStatus.ts",
+      "sha256": "9de8c62ee040dd65947dfa1b55c802cab6b48e0891d811ea56179fe13ec86af1"
+    },
+    {
+      "path": "sdk/ontology/actions/validateManifestConformance.ts",
+      "sha256": "52da8b746c48426d761efa1cfa82b0f914b2cf448810b5de7f6fe87252aa7f0d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b5ccad4bc010500f3c8e7cc26170be2a515d18813aee53fb67dcbb91388b2572"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a3957604cdb2b291f6077192a7d86ff1ea91aa45aa1ec7d17c5919865319da2c"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorManifest.ts",
+      "sha256": "d9b936b38b0379c7ff56a746eb38917926987db508bbd312bf541c72f4e68dc9"
+    },
+    {
+      "path": "sdk/ontology/objects/ConformanceRule.ts",
+      "sha256": "558369b6807a90ab699a3fd0e013d23d08e578fff31cad06dabad43d4d890dc8"
+    },
+    {
+      "path": "sdk/ontology/objects/DidDocument.ts",
+      "sha256": "99c75824cb62cefce46ecc8c17504e73cdefe9a46e8b891ff9c642bd489a0ff7"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentityClaim.ts",
+      "sha256": "726b49db9ffacd3247914c5531abc48a2bc0ae780505e0c89a35a1e065c54e93"
+    },
+    {
+      "path": "sdk/ontology/objects/PipelineDeclaration.ts",
+      "sha256": "6d9e432c8d76596ffff9e44f1f8742e3805382870d3ba0fdf97599db401349d6"
+    },
+    {
+      "path": "sdk/ontology/objects/TestFixture.ts",
+      "sha256": "0d971a69bf2695aa74423563d563fbc8e70985fb58f80380e9413373499b3d6d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
