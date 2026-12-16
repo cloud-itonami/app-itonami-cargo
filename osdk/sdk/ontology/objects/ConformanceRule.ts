@@ -18,26 +18,39 @@ import type {
 
 export namespace ConformanceRule {
   export type PropertyKeys =
+    | 'assertionCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fixtureId'
     | 'governanceStatus'
     | 'isPure'
-    | 'manifestId'
-    | 'ruleId'
+    | 'lastPassAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ruleName'
-    | 'severity'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'violationMessage';
+    | 'validationDigest';
 
   export interface Links {
     readonly testingFixtures: $SingleLinkAccessor<TestFixture>;
-    readonly validatedManifests: $SingleLinkAccessor<ActorManifest>;
+    readonly validatedManifests: ActorManifest.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssertionCount'
+     */
+    readonly assertionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +66,15 @@ export namespace ConformanceRule {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FixtureId'
+     *   display name: 'ExecutionMode'
      */
-    readonly fixtureId: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,27 +90,27 @@ export namespace ConformanceRule {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'LastPassAt'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly lastPassAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ruleId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RuleName'
      */
     readonly ruleName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Severity'
-     */
-    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +123,6 @@ export namespace ConformanceRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViolationMessage'
-     */
-    readonly violationMessage: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,16 +144,16 @@ export interface ConformanceRule extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ConformanceRule';
-  primaryKeyApiName: 'ruleId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ConformanceRule.ObjectSet;
     props: ConformanceRule.Props;
     linksType: ConformanceRule.Links;
     strictProps: ConformanceRule.StrictProps;
-    requiredProps: 'ruleId';
+    requiredProps: 'entityId';
     apiName: 'ConformanceRule';
-    description: 'A pure (I/O-free) validation rule from descriptor.cljk that checks structural constraints on the actor manifest.';
+    description: 'A pure conformance rule from the descriptor that validates structural invariants of the actor manifest.';
     displayName: 'Conformance Rule';
     icon: {
       type: 'blueprint';
@@ -155,19 +162,31 @@ export interface ConformanceRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       testingFixtures: $ObjectMetadata.Link<TestFixture, false>;
-      validatedManifests: $ObjectMetadata.Link<ActorManifest, false>;
+      validatedManifests: $ObjectMetadata.Link<ActorManifest, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssertionCount'
+       */
+      assertionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +202,15 @@ export interface ConformanceRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FixtureId'
+       *   display name: 'ExecutionMode'
        */
-      fixtureId: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +226,27 @@ export interface ConformanceRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'LastPassAt'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      lastPassAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'OntologyVerificationState'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RuleName'
        */
       ruleName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Severity'
-       */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,16 +259,10 @@ export interface ConformanceRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViolationMessage'
-       */
-      violationMessage: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ConformanceRule';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +272,7 @@ export const ConformanceRule = {
   type: 'object',
   apiName: 'ConformanceRule',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ConformanceRule',

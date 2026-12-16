@@ -17,29 +17,32 @@ import type {
 
 export namespace TestFixture {
   export type PropertyKeys =
-    | 'assertionCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'expectedViolation'
-    | 'fixtureId'
-    | 'fixturePath'
+    | 'expectedFailure'
+    | 'fixtureName'
     | 'governanceStatus'
-    | 'requiresNetwork'
+    | 'mutationDescription'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly testedRules: ConformanceRule.ObjectSet;
+    readonly exercisedRules: ConformanceRule.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssertionCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assertionCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,27 +58,27 @@ export namespace TestFixture {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExpectedViolation'
+     *   display name: 'ExpectedFailure'
      */
-    readonly expectedViolation: $PropType['string'] | undefined;
+    readonly expectedFailure: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FixtureId'
+     *   display name: 'FixtureName'
      */
-    readonly fixtureId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FixturePath'
-     */
-    readonly fixturePath: $PropType['string'] | undefined;
+    readonly fixtureName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +88,27 @@ export namespace TestFixture {
     /**
      *   property status: active
      *
-     *   display name: 'RequiresNetwork'
+     *   display name: 'MutationDescription'
      */
-    readonly requiresNetwork: $PropType['boolean'] | undefined;
+    readonly mutationDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface TestFixture extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TestFixture';
-  primaryKeyApiName: 'fixtureId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TestFixture.ObjectSet;
     props: TestFixture.Props;
     linksType: TestFixture.Links;
     strictProps: TestFixture.StrictProps;
-    requiredProps: 'fixtureId';
+    requiredProps: 'entityId';
     apiName: 'TestFixture';
-    description: 'A deliberately broken manifest or claims file used in test/ to verify that conformance rules reject invalid inputs.';
+    description: 'A deliberately broken fixture used to verify that conformance rules reject invalid manifests.';
     displayName: 'Test Fixture';
     icon: {
       type: 'blueprint';
@@ -139,24 +160,24 @@ export interface TestFixture extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      testedRules: $ObjectMetadata.Link<ConformanceRule, true>;
+      exercisedRules: $ObjectMetadata.Link<ConformanceRule, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'fixtureId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssertionCount'
+       *   display name: 'CanonicalTargetId'
        */
-      assertionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,27 +193,27 @@ export interface TestFixture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExpectedViolation'
+       *   display name: 'ExpectedFailure'
        */
-      expectedViolation: $PropertyDef<'string', 'nullable', 'single'>;
+      expectedFailure: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FixtureId'
+       *   display name: 'FixtureName'
        */
-      fixtureId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FixturePath'
-       */
-      fixturePath: $PropertyDef<'string', 'nullable', 'single'>;
+      fixtureName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +223,27 @@ export interface TestFixture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiresNetwork'
+       *   display name: 'MutationDescription'
        */
-      requiresNetwork: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mutationDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface TestFixture extends $ObjectTypeDefinition {
     };
     rid: 'ri.TestFixture';
     status: 'ACTIVE';
-    titleProperty: 'fixtureId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const TestFixture = {
   type: 'object',
   apiName: 'TestFixture',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'fixtureId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TestFixture',

@@ -17,30 +17,38 @@ import type {
 
 export namespace DidDocument {
   export type PropertyKeys =
-    | 'claimId'
+    | 'canonicalTargetId'
+    | 'claimCount'
     | 'createdAt'
-    | 'didId'
-    | 'documentHash'
+    | 'didValue'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolvable'
-    | 'serviceEndpointCount'
+    | 'lastResolvedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolutionStatus'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationMethodCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly claimedDocument: $SingleLinkAccessor<IdentityClaim>;
+    readonly identityClaims: IdentityClaim.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimCount'
+     */
+    readonly claimCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -50,21 +58,21 @@ export namespace DidDocument {
     /**
      *   property status: active
      *
-     *   display name: 'DidId'
+     *   display name: 'DidValue'
      */
-    readonly didId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DocumentHash'
-     */
-    readonly documentHash: $PropType['string'] | undefined;
+    readonly didValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +88,27 @@ export namespace DidDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolvable'
+     *   display name: 'LastResolvedAt'
      */
-    readonly isResolvable: $PropType['boolean'] | undefined;
+    readonly lastResolvedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceEndpointCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly serviceEndpointCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionStatus'
+     */
+    readonly resolutionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace DidDocument {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationMethodCount'
-     */
-    readonly verificationMethodCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +142,16 @@ export interface DidDocument extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DidDocument';
-  primaryKeyApiName: 'didId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DidDocument.ObjectSet;
     props: DidDocument.Props;
     linksType: DidDocument.Links;
     strictProps: DidDocument.StrictProps;
-    requiredProps: 'didId';
+    requiredProps: 'entityId';
     apiName: 'DidDocument';
-    description: "The .well-known/did.json artifact declaring the actor's decentralized identity, including verification methods and service endpoints.";
+    description: 'Decentralized Identifier document for the cargo actor, used for identity claims and resolution.';
     displayName: 'DID Document';
     icon: {
       type: 'blueprint';
@@ -146,24 +160,30 @@ export interface DidDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      claimedDocument: $ObjectMetadata.Link<IdentityClaim, false>;
+      identityClaims: $ObjectMetadata.Link<IdentityClaim, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'didId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'CanonicalTargetId'
        */
-      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimCount'
+       */
+      claimCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +193,21 @@ export interface DidDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidId'
+       *   display name: 'DidValue'
        */
-      didId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DocumentHash'
-       */
-      documentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      didValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +223,27 @@ export interface DidDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolvable'
+       *   display name: 'LastResolvedAt'
        */
-      isResolvable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastResolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceEndpointCount'
+       *   display name: 'OntologyVerificationState'
        */
-      serviceEndpointCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionStatus'
+       */
+      resolutionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,16 +256,10 @@ export interface DidDocument extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationMethodCount'
-       */
-      verificationMethodCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.DidDocument';
     status: 'ACTIVE';
-    titleProperty: 'didId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const DidDocument = {
   type: 'object',
   apiName: 'DidDocument',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'didId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DidDocument',

@@ -14,7 +14,9 @@ export {
   ActorManifest,
   ConformanceRule,
   DidDocument,
+  RepositoryAnchor,
   IdentityClaim,
+  SekaiShushuDomain,
   PipelineDeclaration,
   TestFixture,
 } from './ontology/objects.js';
