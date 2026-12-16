@@ -18,25 +18,32 @@ import type {
 
 export namespace PipelineDeclaration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'manifestId'
-    | 'pipelineId'
-    | 'scheduleExpression'
+    | 'ontologyVerificationState'
+    | 'pipelineName'
+    | 'repositoryAnchorId'
     | 'stepCount'
     | 'triggerType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingManifest: $SingleLinkAccessor<ActorManifest>;
-    readonly relatedClaims: IdentityClaim.ObjectSet;
+    readonly declaringManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly linkedClaims: IdentityClaim.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,6 +59,12 @@ export namespace PipelineDeclaration {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -64,27 +77,21 @@ export namespace PipelineDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'PipelineName'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly pipelineName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pipelineId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScheduleExpression'
-     */
-    readonly scheduleExpression: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +137,16 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PipelineDeclaration';
-  primaryKeyApiName: 'pipelineId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PipelineDeclaration.ObjectSet;
     props: PipelineDeclaration.Props;
     linksType: PipelineDeclaration.Links;
     strictProps: PipelineDeclaration.StrictProps;
-    requiredProps: 'pipelineId';
+    requiredProps: 'entityId';
     apiName: 'PipelineDeclaration';
-    description: 'A single pipeline entry within the actor manifest, classified by trigger type (cron, subscribeRepos, xrpc).';
+    description: 'A single pipeline declared by the cargo actor, including trigger type and step composition.';
     displayName: 'Pipeline Declaration';
     icon: {
       type: 'blueprint';
@@ -148,19 +155,25 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingManifest: $ObjectMetadata.Link<ActorManifest, false>;
-      relatedClaims: $ObjectMetadata.Link<IdentityClaim, true>;
+      declaringManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      linkedClaims: $ObjectMetadata.Link<IdentityClaim, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pipelineId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +189,12 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -188,27 +207,21 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'PipelineName'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      pipelineName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineId'
+       *   display name: 'RepositoryAnchorId'
        */
-      pipelineId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScheduleExpression'
-       */
-      scheduleExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +249,7 @@ export interface PipelineDeclaration extends $ObjectTypeDefinition {
     };
     rid: 'ri.PipelineDeclaration';
     status: 'ACTIVE';
-    titleProperty: 'pipelineId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +259,7 @@ export const PipelineDeclaration = {
   type: 'object',
   apiName: 'PipelineDeclaration',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pipelineId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PipelineDeclaration',

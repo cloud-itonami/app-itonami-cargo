@@ -23,6 +23,12 @@ export namespace validateManifestConformance {
       nullable: true;
       type: 'integer';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -34,6 +40,12 @@ export namespace validateManifestConformance {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,22 +59,16 @@ export namespace validateManifestConformance {
       nullable: false;
       type: 'string';
     };
-    lastValidated: {
-      displayName: 'LastValidated';
+    lastValidatedAt: {
+      displayName: 'LastValidatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    manifestHash: {
-      displayName: 'ManifestHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    manifestId: {
-      displayName: 'ManifestId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     pipelineCount: {
@@ -70,6 +76,12 @@ export namespace validateManifestConformance {
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stepCount: {
       displayName: 'StepCount';
@@ -92,28 +104,32 @@ export namespace validateManifestConformance {
   };
 
   /**
-   * Runs all ConformanceRule objects against the target ActorManifest and records pass/fail results, mirroring the kbb test suite execution.
+   * Runs all conformance rules against the given actor manifest and updates lastValidatedAt.
    */
   export interface Params {
     readonly actorName: ActionParam.PrimitiveType<'string'>;
 
     readonly actorPathCount?: ActionParam.PrimitiveType<'integer'> | null;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastValidated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastValidatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly manifestHash?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly manifestId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pipelineCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly stepCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -125,7 +141,7 @@ export namespace validateManifestConformance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs all ConformanceRule objects against the target ActorManifest and records pass/fail results, mirroring the kbb test suite execution.
+     * Runs all conformance rules against the given actor manifest and updates lastValidatedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateManifestConformance.Params,
@@ -140,7 +156,7 @@ export namespace validateManifestConformance {
 }
 
 /**
- * Runs all ConformanceRule objects against the target ActorManifest and records pass/fail results, mirroring the kbb test suite execution.
+ * Runs all conformance rules against the given actor manifest and updates lastValidatedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,14 +164,16 @@ export namespace validateManifestConformance {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorName
  * @param {ActionParam.PrimitiveType<"integer">} [actorPathCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidated]
- * @param {ActionParam.PrimitiveType<"string">} [manifestHash]
- * @param {ActionParam.PrimitiveType<"string">} manifestId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} pipelineCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} stepCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace validateManifestConformance {
 export interface validateManifestConformance extends ActionDefinition<validateManifestConformance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateManifestConformance';
-    description: 'Runs all ConformanceRule objects against the target ActorManifest and records pass/fail results, mirroring the kbb test suite execution.';
+    description: 'Runs all conformance rules against the given actor manifest and updates lastValidatedAt.';
     displayName: 'Validate Manifest Conformance';
     modifiedEntities: {
       ActorManifest: {

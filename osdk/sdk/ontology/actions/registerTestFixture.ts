@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerTestFixture {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assertionCount: {
-      displayName: 'AssertionCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,26 +29,26 @@ export namespace registerTestFixture {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    expectedViolation: {
-      displayName: 'ExpectedViolation';
+    expectedFailure: {
+      displayName: 'ExpectedFailure';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
-    fixtureId: {
-      displayName: 'FixtureId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    fixturePath: {
-      displayName: 'FixturePath';
+    fixtureName: {
+      displayName: 'FixtureName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,11 +59,29 @@ export namespace registerTestFixture {
       nullable: false;
       type: 'string';
     };
-    requiresNetwork: {
-      displayName: 'RequiresNetwork';
+    mutationDescription: {
+      displayName: 'MutationDescription';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace registerTestFixture {
   };
 
   /**
-   * Links a new TestFixture to its expected ConformanceRule violation and records the assertion count for coverage tracking.
+   * Registers a new test fixture with mutation description and expected failure flag.
    */
   export interface Params {
-    readonly assertionCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expectedViolation: ActionParam.PrimitiveType<'string'>;
+    readonly expectedFailure: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly fixtureId: ActionParam.PrimitiveType<'string'>;
-
-    readonly fixturePath: ActionParam.PrimitiveType<'string'>;
+    readonly fixtureName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresNetwork?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mutationDescription: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerTestFixture {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Links a new TestFixture to its expected ConformanceRule violation and records the assertion count for coverage tracking.
+     * Registers a new test fixture with mutation description and expected failure flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerTestFixture.Params,
@@ -124,28 +148,31 @@ export namespace registerTestFixture {
 }
 
 /**
- * Links a new TestFixture to its expected ConformanceRule violation and records the assertion count for coverage tracking.
+ * Registers a new test fixture with mutation description and expected failure flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} assertionCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} expectedViolation
- * @param {ActionParam.PrimitiveType<"string">} fixtureId
- * @param {ActionParam.PrimitiveType<"string">} fixturePath
+ * @param {ActionParam.PrimitiveType<"boolean">} expectedFailure
+ * @param {ActionParam.PrimitiveType<"string">} fixtureName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresNetwork]
+ * @param {ActionParam.PrimitiveType<"string">} mutationDescription
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerTestFixture extends ActionDefinition<registerTestFixture.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerTestFixture';
-    description: 'Links a new TestFixture to its expected ConformanceRule violation and records the assertion count for coverage tracking.';
+    description: 'Registers a new test fixture with mutation description and expected failure flag.';
     displayName: 'Register Test Fixture';
     modifiedEntities: {
       TestFixture: {

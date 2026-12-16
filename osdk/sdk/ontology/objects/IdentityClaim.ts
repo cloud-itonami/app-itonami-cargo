@@ -18,38 +18,39 @@ import type {
 
 export namespace IdentityClaim {
   export type PropertyKeys =
-    | 'claimId'
-    | 'claimTimestamp'
+    | 'canonicalTargetId'
+    | 'claimSubject'
     | 'createdAt'
-    | 'didSubject'
     | 'egressPermitted'
-    | 'endpointUrl'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'measuredStatus'
-    | 'pipelineId'
+    | 'isVerified'
+    | 'measuredValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly claims: DidDocument.ObjectSet;
-    readonly declaringPipeline: $SingleLinkAccessor<PipelineDeclaration>;
+    readonly boundDidDocument: $SingleLinkAccessor<DidDocument>;
+    readonly containingPipeline: $SingleLinkAccessor<PipelineDeclaration>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimTimestamp'
+     *   display name: 'ClaimSubject'
      */
-    readonly claimTimestamp: $PropType['timestamp'] | undefined;
+    readonly claimSubject: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +60,15 @@ export namespace IdentityClaim {
     /**
      *   property status: active
      *
-     *   display name: 'DidSubject'
-     */
-    readonly didSubject: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndpointUrl'
+     *   display name: 'EntityId'
      */
-    readonly endpointUrl: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +84,27 @@ export namespace IdentityClaim {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'IsVerified'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredStatus'
+     *   display name: 'MeasuredValue'
      */
-    readonly measuredStatus: $PropType['integer'] | undefined;
+    readonly measuredValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pipelineId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +117,12 @@ export namespace IdentityClaim {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,16 +144,16 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IdentityClaim';
-  primaryKeyApiName: 'claimId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IdentityClaim.ObjectSet;
     props: IdentityClaim.Props;
     linksType: IdentityClaim.Links;
     strictProps: IdentityClaim.StrictProps;
-    requiredProps: 'claimId';
+    requiredProps: 'entityId';
     apiName: 'IdentityClaim';
-    description: 'A measured identity assertion from docs/identity-claims.edn, pinning DID resolution, endpoint URLs, and HTTP status codes as test expectations.';
+    description: "A measured identity claim binding the actor's name and delivery surface to fixed test expectations.";
     displayName: 'Identity Claim';
     icon: {
       type: 'blueprint';
@@ -155,31 +162,31 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      claims: $ObjectMetadata.Link<DidDocument, true>;
-      declaringPipeline: $ObjectMetadata.Link<PipelineDeclaration, false>;
+      boundDidDocument: $ObjectMetadata.Link<DidDocument, false>;
+      containingPipeline: $ObjectMetadata.Link<PipelineDeclaration, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'claimId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'CanonicalTargetId'
        */
-      claimId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimTimestamp'
+       *   display name: 'ClaimSubject'
        */
-      claimTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      claimSubject: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +196,15 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidSubject'
-       */
-      didSubject: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndpointUrl'
+       *   display name: 'EntityId'
        */
-      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +220,27 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'IsVerified'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredStatus'
+       *   display name: 'MeasuredValue'
        */
-      measuredStatus: $PropertyDef<'integer', 'nullable', 'single'>;
+      measuredValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineId'
+       *   display name: 'OntologyVerificationState'
        */
-      pipelineId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,10 +253,16 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.IdentityClaim';
     status: 'ACTIVE';
-    titleProperty: 'claimId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +272,7 @@ export const IdentityClaim = {
   type: 'object',
   apiName: 'IdentityClaim',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'claimId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IdentityClaim',

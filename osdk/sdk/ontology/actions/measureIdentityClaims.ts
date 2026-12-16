@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace measureIdentityClaims {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    claimId: {
-      displayName: 'ClaimId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    claimSubject: {
+      displayName: 'ClaimSubject';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    claimTimestamp: {
-      displayName: 'ClaimTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,20 +29,14 @@ export namespace measureIdentityClaims {
       nullable: false;
       type: 'timestamp';
     };
-    didSubject: {
-      displayName: 'DidSubject';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    endpointUrl: {
-      displayName: 'EndpointUrl';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,20 +53,26 @@ export namespace measureIdentityClaims {
       nullable: false;
       type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    measuredStatus: {
-      displayName: 'MeasuredStatus';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'boolean';
     };
-    pipelineId: {
-      displayName: 'PipelineId';
+    measuredValue: {
+      displayName: 'MeasuredValue';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -89,43 +89,51 @@ export namespace measureIdentityClaims {
       nullable: false;
       type: 'string';
     };
+    verifiedAt: {
+      displayName: 'VerifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
   };
 
   /**
-   * Re-fetches each IdentityClaim endpoint URL and updates measuredStatus and isResolved to reflect current network state, as with --network flag.
+   * Performs live measurement of identity claims and updates isVerified and verifiedAt.
    */
   export interface Params {
-    readonly claimId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly claimTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly claimSubject: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly didSubject: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endpointUrl: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly measuredStatus: ActionParam.PrimitiveType<'integer'>;
+    readonly measuredValue: ActionParam.PrimitiveType<'string'>;
 
-    readonly pipelineId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-fetches each IdentityClaim endpoint URL and updates measuredStatus and isResolved to reflect current network state, as with --network flag.
+     * Performs live measurement of identity claims and updates isVerified and verifiedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: measureIdentityClaims.Params,
@@ -140,30 +148,31 @@ export namespace measureIdentityClaims {
 }
 
 /**
- * Re-fetches each IdentityClaim endpoint URL and updates measuredStatus and isResolved to reflect current network state, as with --network flag.
+ * Performs live measurement of identity claims and updates isVerified and verifiedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} claimId
- * @param {ActionParam.PrimitiveType<"timestamp">} [claimTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} claimSubject
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} didSubject
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} endpointUrl
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"integer">} measuredStatus
- * @param {ActionParam.PrimitiveType<"string">} [pipelineId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} measuredValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedAt]
  */
 export interface measureIdentityClaims extends ActionDefinition<measureIdentityClaims.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'measureIdentityClaims';
-    description: 'Re-fetches each IdentityClaim endpoint URL and updates measuredStatus and isResolved to reflect current network state, as with --network flag.';
+    description: 'Performs live measurement of identity claims and updates isVerified and verifiedAt.';
     displayName: 'Measure Identity Claims';
     modifiedEntities: {
       IdentityClaim: {
